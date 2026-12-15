@@ -71,7 +71,7 @@ training/train_answerability.mjs trains the answerability model -> answerability
 training/evaluate.mjs            runs the shipped agent over a slice of dev
 training/analyze.mjs             calibration split, report split, eval.json
 model.json, answerability.json   trained weights (small JSON, no runtime fitting)
-corpus.json                      the bundled corpus
+corpus-part-1..6.json            the bundled corpus, shipped in six parts
 eval.json                        the measured results shown in the app
 ```
 

@@ -20,9 +20,21 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// The corpus ships as six part files (the upload route we use has a per-file
+// limit). A single corpus.json is used instead when it is present, which is what
+// you get if you rebuild it locally.
+const CORPUS_PARTS = [1, 2, 3, 4, 5, 6].map((i) => `corpus-part-${i}.json`);
+
+async function loadCorpus() {
+  const single = await fetch('corpus.json').catch(() => null);
+  if (single && single.ok) return single.json();
+  const parts = await Promise.all(CORPUS_PARTS.map((p) => fetch(p).then((r) => r.json())));
+  return { source: parts[0].source, docs: parts.flatMap((p) => p.docs) };
+}
+
 async function load() {
   const [corpus, modelJson, answerJson, evalJson] = await Promise.all([
-    fetch('corpus.json').then((r) => r.json()),
+    loadCorpus(),
     fetch('model.json').then((r) => r.json()),
     fetch('answerability.json').then((r) => r.json()),
     fetch('eval.json').then((r) => r.json()).catch(() => null),
