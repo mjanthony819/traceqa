@@ -1,0 +1,536 @@
+{
+ "dataset": "SQuAD 2.0 development split (CC BY-SA 4.0)",
+ "protocol": {
+  "weights_fitted_on": "SQuAD 2.0 train split only",
+  "threshold_calibration": "chosen on 5937 dev questions (even index)",
+  "reported_on": "5936 dev questions (odd index), untouched by training and by threshold selection",
+  "candidate_set": "top 5 BM25 sentences, spans up to 5 tokens, 200 per sentence"
+ },
+ "operating_rule": "calibration-half maximum of decision accuracy subject to answering at least 10% of answerable questions; the unconstrained optimum is also published",
+ "argmax_point": {
+  "answerability_threshold": 0.85,
+  "margin_threshold": -4,
+  "gap_threshold": 2,
+  "answerable_answered": 0.016,
+  "em_on_answered": 0.404,
+  "f1_on_answered": 0.437,
+  "unanswerable_abstained": 0.991,
+  "decision_accuracy": 0.499
+ },
+ "answerability_threshold": 0.85,
+ "margin_threshold": 6,
+ "gap_threshold": 0.5,
+ "questions": 5936,
+ "answerable": 2964,
+ "unanswerable": 2972,
+ "answered": 318,
+ "answer_rate": 0.054,
+ "em_on_answered": 0.2453,
+ "f1_on_answered": 0.3758,
+ "em_overall_answerable": 0.0263,
+ "unanswerable_abstention_rate": 0.9303,
+ "false_abstention_on_answerable": 0.8927,
+ "decision_accuracy": 0.4789,
+ "evidence_accuracy_answerable": 0.6663,
+ "evidence_accuracy_when_answered": 0.8836,
+ "always_abstain_baseline": 0.5007,
+ "abstain_reasons": [
+  [
+   "evidence passed every check",
+   4286
+  ],
+  [
+   "verifier_failed",
+   966
+  ],
+  [
+   "margin_below_threshold",
+   152
+  ],
+  [
+   "no_evidence",
+   7
+  ]
+ ],
+ "curve": [
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 0,
+   "answerable_answered": 0.143,
+   "em_on_answered": 0.21,
+   "f1_on_answered": 0.347,
+   "unanswerable_abstained": 0.913,
+   "decision_accuracy": 0.472
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 0.5,
+   "answerable_answered": 0.107,
+   "em_on_answered": 0.245,
+   "f1_on_answered": 0.376,
+   "unanswerable_abstained": 0.93,
+   "decision_accuracy": 0.479
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 1,
+   "answerable_answered": 0.066,
+   "em_on_answered": 0.27,
+   "f1_on_answered": 0.378,
+   "unanswerable_abstained": 0.961,
+   "decision_accuracy": 0.49
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 1.5,
+   "answerable_answered": 0.034,
+   "em_on_answered": 0.314,
+   "f1_on_answered": 0.403,
+   "unanswerable_abstained": 0.981,
+   "decision_accuracy": 0.497
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 2,
+   "answerable_answered": 0.015,
+   "em_on_answered": 0.386,
+   "f1_on_answered": 0.421,
+   "unanswerable_abstained": 0.992,
+   "decision_accuracy": 0.499
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 2.5,
+   "answerable_answered": 0.006,
+   "em_on_answered": 0.412,
+   "f1_on_answered": 0.459,
+   "unanswerable_abstained": 0.996,
+   "decision_accuracy": 0.5
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 3,
+   "answerable_answered": 0.001,
+   "em_on_answered": 0.667,
+   "f1_on_answered": 0.667,
+   "unanswerable_abstained": 0.999,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 3.5,
+   "answerable_answered": 0.001,
+   "em_on_answered": 1,
+   "f1_on_answered": 1,
+   "unanswerable_abstained": 0.999,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 4,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 4.5,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 5,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 5.5,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 6,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 6.5,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 7,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 7.5,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "gap_threshold": 8,
+   "answerable_answered": 0,
+   "em_on_answered": 0,
+   "f1_on_answered": 0,
+   "unanswerable_abstained": 1,
+   "decision_accuracy": 0.501
+  }
+ ],
+ "answerability_curve": [
+  {
+   "answerability_threshold": 0.3,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.35,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.4,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.45,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.5,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.55,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.6,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.65,
+   "margin_threshold": 6,
+   "answerable_answered": 0.232,
+   "em_on_answered": 0.213,
+   "f1_on_answered": 0.329,
+   "unanswerable_abstained": 0.822,
+   "decision_accuracy": 0.436
+  },
+  {
+   "answerability_threshold": 0.7,
+   "margin_threshold": 6,
+   "answerable_answered": 0.231,
+   "em_on_answered": 0.215,
+   "f1_on_answered": 0.331,
+   "unanswerable_abstained": 0.827,
+   "decision_accuracy": 0.439
+  },
+  {
+   "answerability_threshold": 0.75,
+   "margin_threshold": 6,
+   "answerable_answered": 0.215,
+   "em_on_answered": 0.212,
+   "f1_on_answered": 0.333,
+   "unanswerable_abstained": 0.846,
+   "decision_accuracy": 0.446
+  },
+  {
+   "answerability_threshold": 0.8,
+   "margin_threshold": 6,
+   "answerable_answered": 0.18,
+   "em_on_answered": 0.215,
+   "f1_on_answered": 0.342,
+   "unanswerable_abstained": 0.88,
+   "decision_accuracy": 0.46
+  },
+  {
+   "answerability_threshold": 0.85,
+   "margin_threshold": 6,
+   "answerable_answered": 0.143,
+   "em_on_answered": 0.21,
+   "f1_on_answered": 0.347,
+   "unanswerable_abstained": 0.913,
+   "decision_accuracy": 0.472
+  },
+  {
+   "answerability_threshold": 0.9,
+   "margin_threshold": 6,
+   "answerable_answered": 0.087,
+   "em_on_answered": 0.22,
+   "f1_on_answered": 0.367,
+   "unanswerable_abstained": 0.955,
+   "decision_accuracy": 0.488
+  },
+  {
+   "answerability_threshold": 0.95,
+   "margin_threshold": 6,
+   "answerable_answered": 0.007,
+   "em_on_answered": 0.182,
+   "f1_on_answered": 0.283,
+   "unanswerable_abstained": 0.996,
+   "decision_accuracy": 0.499
+  }
+ ],
+ "by_type": {
+  "other": {
+   "n": 5589,
+   "answered": 298,
+   "em_on_answered": 0.225,
+   "f1_on_answered": 0.36,
+   "unanswerable": 2799,
+   "abstained_unanswerable": 2603
+  },
+  "number": {
+   "n": 347,
+   "answered": 20,
+   "em_on_answered": 0.55,
+   "f1_on_answered": 0.61,
+   "unanswerable": 173,
+   "abstained_unanswerable": 162
+  }
+ },
+ "sample_errors": [
+  {
+   "q": "Who was the Norse leader?",
+   "answer": "Norman",
+   "gold": "Rollo",
+   "margin": 7.52
+  },
+  {
+   "q": "Who was the duke in the battle of Hastings?",
+   "answer": "1066",
+   "gold": "William the Conqueror",
+   "margin": 6.923
+  },
+  {
+   "q": "Who was Robert's son?",
+   "answer": null,
+   "gold": "Bohemond",
+   "margin": 10.316
+  },
+  {
+   "q": "When was Scotland invaded by William?",
+   "answer": "1072, riding",
+   "gold": "1072",
+   "margin": 8.289
+  },
+  {
+   "q": "Where was Ralph earl of?",
+   "answer": "Timid",
+   "gold": "Hereford",
+   "margin": 9.937
+  },
+  {
+   "q": "Who made Ralph earl?",
+   "answer": "Timid",
+   "gold": "Edward the Confessor",
+   "margin": 9.498
+  },
+  {
+   "q": "Who sold the rights?",
+   "answer": "Bethencourt",
+   "gold": "Maciot de Bethencourt",
+   "margin": 9.468
+  },
+  {
+   "q": "A function problem is an example of what?",
+   "answer": "Euler",
+   "gold": "a computational problem",
+   "margin": 6.765
+  },
+  {
+   "q": "How would one write T(n) = 7n2 + 15n + 40 in big O notation? ",
+   "answer": "O",
+   "gold": "T(n) = O(n2)",
+   "margin": 8.055
+  },
+  {
+   "q": "An algorithm for X which reduces to C would us to do what?",
+   "answer": null,
+   "gold": "solve any problem in C",
+   "margin": 8.422
+  },
+  {
+   "q": "Where can the complexity classes RP, BPP, PP, BQP, MA, and PH be located?",
+   "answer": "PSPACE",
+   "gold": "between P and PSPACE",
+   "margin": 6.879
+  },
+  {
+   "q": "How many megaregions are there in the United States?",
+   "answer": null,
+   "gold": "11",
+   "margin": 7.919
+  },
+  {
+   "q": "What are Los Angeles, Orange, San Diego, San Bernardino and Riverside?",
+   "answer": "Ventura",
+   "gold": "counties",
+   "margin": 8.266
+  },
+  {
+   "q": "Other than the desert city why do many locals and tourists frequent southern California?",
+   "answer": "Palm Springs",
+   "gold": "beaches",
+   "margin": 6.385
+  },
+  {
+   "q": "What magnitude was the 1994 Northridge earthquake?",
+   "answer": "7",
+   "gold": "6.7",
+   "margin": 8.33
+  }
+ ],
+ "sample_abstentions": [
+  {
+   "q": "When were the Normans in Normandy?",
+   "gold": "10th and 11th centuries",
+   "margin": 7.051,
+   "reason": "evidence passed every check"
+  },
+  {
+   "q": "What religion were the Normans",
+   "gold": "Catholic",
+   "margin": 4.521,
+   "reason": "evidence passed every check"
+  },
+  {
+   "q": "When was the Latin version of the word Norman first recorded?",
+   "gold": "9th century",
+   "margin": 2.808,
+   "reason": "verifier_failed: evidence_sentence_mentions_question"
+  },
+  {
+   "q": "Who did Rollo sign the treaty of Saint-Clair-sur-Epte with?",
+   "gold": "King Charles III",
+   "margin": 5.755,
+   "reason": "evidence passed every check"
+  },
+  {
+   "q": "Who upon arriving gave the original viking settlers a common identity?",
+   "gold": "Rollo",
+   "margin": 3.692,
+   "reason": "verifier_failed: no_unmatched_negation"
+  },
+  {
+   "q": "What part of France were the Normans located?",
+   "gold": "north",
+   "margin": 5.021,
+   "reason": "evidence passed every check"
+  },
+  {
+   "q": "Who was the Normans' main enemy in Italy, the Byzantine Empire and Armenia?",
+   "gold": "Seljuk Turks",
+   "margin": 4.977,
+   "reason": "evidence passed every check"
+  },
+  {
+   "q": "When did Robert Crispin go up against the Turks?",
+   "gold": "1060s",
+   "margin": 6.403,
+   "reason": "evidence passed every check"
+  }
+ ],
+ "model_validation": {
+  "questions": 1204,
+  "decision_accuracy": 0.6678,
+  "threshold": 2.25
+ },
+ "model": {
+  "kind": "pairwise_logistic_ranker",
+  "features": 21,
+  "trained_on": {
+   "dataset": "SQuAD 2.0 train split (CC BY-SA 4.0)",
+   "questions": 5300,
+   "candidate_rows": 2228877,
+   "positives": 4290,
+   "pairs": 28040,
+   "sample_rule": "every 20th training question by id",
+   "epochs": 12,
+   "batch": 256,
+   "learning_rate": 0.25,
+   "l2": 0.0001
+  }
+ }
+}

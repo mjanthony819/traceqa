@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TraceQA - a corpus agent that shows its work</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>TraceQA</h1>
+      <span class="tag">corpus-grounded answering, with a trace and a refusal path</span>
+    </div>
+    <nav>
+      <button class="tab active" data-view="ask">Ask</button>
+      <button class="tab" data-view="eval">Evaluation</button>
+      <button class="tab" data-view="how">How it works</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-ask" class="view active">
+    <div class="askrow">
+      <input id="q" type="text" placeholder="Ask a question about the bundled corpus..." autocomplete="off" />
+      <button id="go">Ask</button>
+    </div>
+    <div class="samples" id="samples"></div>
+    <p class="hint" id="status">Loading corpus and models...</p>
+
+    <div class="grid">
+      <div class="col">
+        <div id="result" class="card empty">The answer, or the reason it refuses, appears here.</div>
+        <div id="session" class="card">
+          <h2>Session memory</h2>
+          <p class="muted">Follow-up questions inherit the subject of the previous turn. Nothing leaves this browser tab.</p>
+          <ol id="turns"></ol>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h2>Trace</h2>
+          <p class="muted">Every step the agent took, in order, with what it passed and what came back.</p>
+          <ol id="trace"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-eval" class="view">
+    <h2>Evaluation</h2>
+    <p class="muted" id="evalnote"></p>
+    <div id="evalbody"></div>
+  </section>
+
+  <section id="view-how" class="view">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Plan.</strong> The planner extracts the question terms and type, and fixes the tool order.</li>
+      <li><strong>Search.</strong> BM25 over the bundled corpus returns candidate sentences; if nothing matches, it drops the rarest term and retries once.</li>
+      <li><strong>Gate.</strong> A question-level answerability model decides whether the corpus appears to hold an answer at all. This is what the refusal rests on.</li>
+      <li><strong>Extract.</strong> Candidate spans (up to five tokens) are generated from the retrieved sentences.</li>
+      <li><strong>Rank.</strong> A pairwise-trained logistic ranker scores each span against its rivals from the same question.</li>
+      <li><strong>Verify.</strong> Separate checks confirm the span is not the question echoed back, matches the expected answer type, sits in a sentence that covers the question, and is not negated against the question.</li>
+      <li><strong>Decide.</strong> Answer with the evidence sentence, or abstain with a named reason. The margin gap between the top span and the rest is part of the decision.</li>
+    </ol>
+    <p class="muted">Everything runs in the page: no server, no API keys, no model downloads at query time. The corpus and both models are static files in the repository.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span id="footer">Corpus: SQuAD 2.0 development paragraphs (CC BY-SA 4.0). Built for the Zyrelyx Global AI Hackathon.</span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
