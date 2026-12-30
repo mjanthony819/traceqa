@@ -61,16 +61,23 @@ export function isNegation(tok) {
 
 // Question type from the first content word, with light patterns for
 // "how many" / "in what country" style phrasings.
+// The wh-words are stopwords, so they can never be "the first content token":
+// look for one among the leading words instead. Reading them from the stopword
+// filter made every question type come back as "other", which quietly disabled
+// the verifier's answer-type check.
+const WH_WORDS = new Set(['who', 'whom', 'whose', 'where', 'when', 'what', 'why', 'how', 'which']);
+
 export function questionType(question) {
   const toks = tokenize(question);
   const low = question.toLowerCase();
   if (/^how many|^how much|^what number/.test(low)) return 'number';
-  const first = toks.find((t) => !STOPWORDS.has(t.norm));
-  if (!first) return 'other';
-  switch (first.norm) {
+  const head = toks.slice(0, 4).find((t) => WH_WORDS.has(t.norm));
+  if (!head) return 'other';
+  switch (head.norm) {
     case 'who': case 'whom': case 'whose': return 'person';
     case 'where': return 'place';
-    case 'when': case 'what': return /year|date|day|month|time/.test(low) ? 'date' : 'other';
+    case 'when': return 'date';
+    case 'what': return /year|date|day|month|time/.test(low) ? 'date' : 'other';
     case 'why': return 'reason';
     case 'how': return /how many|how much/.test(low) ? 'number' : 'other';
     case 'which': return 'other';

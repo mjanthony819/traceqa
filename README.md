@@ -52,6 +52,12 @@ are on the Evaluation page and in `eval.json`.
 What is already strong: evidence selection (88.4% of answers cite a sentence that
 contains the answer) and refusal of questions the corpus cannot answer (93.0%).
 
+These numbers predate the question-type fix: `questionType` returned `other` for
+every question, so the verifier's answer-type check never fired and the feature it
+feeds was constant in training. The classifier is fixed in `src/tokenize.js` and
+covered by `tests/question-type.test.mjs`; the weights and thresholds are unchanged,
+so this table is stale until the evaluation is re-run with the fixed feature.
+
 ## Repository layout
 
 ```
